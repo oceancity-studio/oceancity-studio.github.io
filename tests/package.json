@@ -1,0 +1,15 @@
+{
+  "name": "oceancity-site-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "bun serve.mjs",
+    "test": "node node_modules/playwright/cli.js test",
+    "shoot": "node shoot.mjs",
+    "social": "node social.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}
