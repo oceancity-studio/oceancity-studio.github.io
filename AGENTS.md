@@ -4,8 +4,7 @@
 
 ## 当前状态
 
-- 2026-12-12 主页重设计完成（下潜式海图），在分支 `redesign/dive-chart`，PR [#1](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/1) 等作者预览确认后合并。线上仍是旧版。
-- 合并后要改本节：把上一行改成「已上线」，并删掉已解决的待办。
+- 2026-12-12 主页重设计（下潜式海图）已上线，经 PR [#1](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/1) 合并到 `main`。
 - 待办：Projects 区没有真实项目可列（组织目前只有本站这一个仓库）；首个项目发布后在 `#projects` 加条目。
 - 成员：@wushengjie、@scottypenguin、@David-185（GitHub 上的规范写法是大写 D）。
 
