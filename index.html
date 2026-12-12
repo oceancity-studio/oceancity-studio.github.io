@@ -1,115 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OceanCity Studio — Open-source tools with depth</title>
-  <meta name="description" content="OceanCity Studio is a small team of three developers crafting free, useful and well-designed open-source software." />
-  <meta property="og:title" content="OceanCity Studio" />
-  <meta property="og:description" content="Open-source tools with depth." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://oceancity-studio.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="OceanCity Studio is a three-person team building free, open-source software.">
+  <link rel="canonical" href="https://oceancity-studio.github.io/">
+  <meta name="theme-color" content="#f3efe4">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OceanCity Studio">
+  <meta property="og:url" content="https://oceancity-studio.github.io/">
+  <meta property="og:title" content="OceanCity Studio">
+  <meta property="og:description" content="Open-source tools with depth.">
+  <meta property="og:image" content="https://oceancity-studio.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OceanCity Studio: open-source tools with depth, on a pale nautical chart.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OceanCity Studio">
+  <meta name="twitter:description" content="Open-source tools with depth.">
+  <meta name="twitter:image" content="https://oceancity-studio.github.io/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Marks the page as script-enabled so styles only hide what scripts will reveal. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="main.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="none" />
-        <circle cx="32" cy="22" r="8" fill="var(--blue)" />
-        <path d="M8 42c8-9 16 9 24 0s16 9 24 0" stroke="var(--teal)" stroke-width="6" fill="none" stroke-linecap="round" />
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="topbar__brand" href="#top">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#f3efe4"/>
+        <circle cx="32" cy="21" r="8" fill="#e8431f"/>
+        <path d="M12 40c6.7-7 13.3 7 20 0s13.3 7 20 0M12 51c6.7-7 13.3 7 20 0s13.3 7 20 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
       </svg>
-      <span>OceanCity&nbsp;Studio</span>
+      <span>OceanCity Studio</span>
     </a>
-    <a class="github-link" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      <span>GitHub</span>
-    </a>
+    <span class="topbar__depth" data-depth aria-hidden="true">0000 M</span>
+    <nav class="topbar__nav" aria-label="Site">
+      <a href="#projects">Projects</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+      <a class="topbar__gh" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">GitHub
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+      </a>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="hero-eyebrow">Free &amp; open-source software</p>
-        <h1>OceanCity <span class="accent">Studio</span></h1>
-        <p class="tagline">Open-source tools with depth.</p>
-        <p class="sub">A three-person studio shipping small, useful, well-crafted software — free for everyone, forever.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="#projects">Our projects</a>
+  <!-- Fixed depth gauge: a miniature of the page read as a descent. Decorative. -->
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge__layer gauge__layer--ink"></div>
+    <div class="gauge__layer gauge__layer--paper"></div>
+    <div class="gauge__cursor"><span class="gauge__readout" data-depth>0000 M</span></div>
+  </div>
+
+  <main id="main">
+    <section class="hero zone zone--surface" id="top" aria-labelledby="hero-title" data-chrome="surface">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <p class="sr-only">We are a three-person studio. Everything we make is free and open-source.</p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line"><span>Open-source</span></span>
+        <span class="hero__line"><span>tools with</span></span>
+        <span class="hero__line"><span class="hero__accent">depth.</span></span>
+      </h1>
+
+      <div class="hero__meta">
+        <p class="hero__facts"><span>Est. 2026</span><span>Three people</span><span>Free &amp; open-source</span></p>
+        <a class="hero__dive" href="#projects">Dive
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true" data-chrome="strip">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+        </div>
+        <div class="ticker__group">
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
+          <span>Free for everyone — Built in the open — Open-source tools with depth —</span>
         </div>
       </div>
-      <div class="waves" aria-hidden="true">
-        <svg class="wave wave-2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,80 C260,30 520,100 760,70 C1000,40 1240,90 1440,60 L1440,121 L0,121 Z"/></svg>
-        <svg class="wave wave-1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64 C240,110 480,20 720,54 C960,88 1200,30 1440,64 L1440,121 L0,121 Z"/></svg>
-      </div>
-    </section>
-
-    <div class="depth">
-      <section id="projects" class="section">
-      <h2>Projects</h2>
-      <p class="section-lead">Our first tools are still in dry dock — they will surface here and on GitHub soon.</p>
-      <div class="grid">
-        <article class="card">
-          <span class="badge">Coming soon</span>
-          <h3>Project One</h3>
-          <p>A small utility is taking shape beneath the surface.</p>
-        </article>
-        <article class="card">
-          <span class="badge">Coming soon</span>
-          <h3>Project Two</h3>
-          <p>Something practical is being built, plank by plank.</p>
-        </article>
-        <article class="card">
-          <span class="badge">Coming soon</span>
-          <h3>Project Three</h3>
-          <p>An idea is still out at sea.</p>
-        </article>
-      </div>
-      <p class="grid-more">
-        <a href="https://github.com/oceancity-studio/repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>
-      </p>
-    </section>
-
-    <section id="team" class="section">
-      <h2>The crew</h2>
-      <p class="section-lead">Three developers, one current.</p>
-      <div class="grid">
-        <!-- TODO: 替换为真实 GitHub 用户名（头像可换成 https://github.com/<用户名>.png?size=200） -->
-        <article class="member">
-          <img class="avatar-img" src="https://github.com/wushengjie.png?size=200" alt="wushengjie's avatar" width="72" height="72" loading="lazy" />
-          <h3><a href="https://github.com/wushengjie" target="_blank" rel="noopener">@wushengjie</a></h3>
-          <p>Founding member</p>
-        </article>
-        <article class="member">
-          <img class="avatar-img" src="https://github.com/scottypenguin.png?size=200" alt="scottypenguin's avatar" width="72" height="72" loading="lazy" />
-          <h3><a href="https://github.com/scottypenguin" target="_blank" rel="noopener">@scottypenguin</a></h3>
-          <p>Founding member</p>
-        </article>
-        <article class="member">
-          <svg class="avatar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5Z"/></svg>
-          <!-- TODO: 第三位成员完整用户名待确认（david 开头），确认后替换为 GitHub 头像与主页链接 -->
-          <h3>@david</h3>
-          <p>Founding member</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p class="section-lead">Ideas, feedback, or collaboration — our inbox is always open.</p>
-      <a class="btn btn-primary" href="mailto:oceancitystudio.oss@gmail.com">oceancitystudio.oss@gmail.com</a>
-    </section>
     </div>
+
+    <section class="zone zone--sunlight" id="projects" aria-labelledby="projects-title" data-chrome="sunlight" data-depth-start="0" data-depth-end="200">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>01 — Projects</span><span>0–200 m &middot; Sunlight zone</span></p>
+        <h2 class="display reveal" id="projects-title">Nothing has shipped yet.</h2>
+        <div class="cols">
+          <p class="lede reveal">Our first tools are under construction. When they're ready, they'll be free, open-source, and listed here.</p>
+          <p class="cols__end reveal">
+            <a class="link" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">Follow us on GitHub
+              <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone zone--twilight" id="people" aria-labelledby="people-title" data-chrome="twilight" data-depth-start="200" data-depth-end="1000">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>02 — People</span><span>200–1,000 m &middot; Twilight zone</span></p>
+        <h2 class="display reveal" id="people-title">Three developers.</h2>
+        <ul class="crew">
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/wushengjie" target="_blank" rel="noopener">
+              <span class="crew__index">01</span>
+              <img class="crew__avatar" src="https://github.com/wushengjie.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@wushengjie</span>
+              <span class="crew__role">Founding member</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/scottypenguin" target="_blank" rel="noopener">
+              <span class="crew__index">02</span>
+              <img class="crew__avatar" src="https://github.com/scottypenguin.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@scottypenguin</span>
+              <span class="crew__role">Founding member</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/David-185" target="_blank" rel="noopener">
+              <span class="crew__index">03</span>
+              <img class="crew__avatar" src="https://github.com/David-185.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@David-185</span>
+              <span class="crew__role">Founding member</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zone zone--midnight" id="contact" aria-labelledby="contact-title" data-chrome="midnight" data-depth-start="1000" data-depth-end="4000">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>03 — Contact</span><span>1,000–4,000 m &middot; Midnight zone</span></p>
+        <div class="contact">
+          <div class="contact__main">
+            <h2 class="display reveal" id="contact-title">Say hello.</h2>
+            <p class="contact__lede reveal">Ideas, feedback, or collaboration — email us.</p>
+            <a class="contact__mail reveal" href="mailto:oceancitystudio.oss@gmail.com">oceancitystudio.oss@gmail.com</a>
+          </div>
+          <svg class="sonar" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="120" cy="120" r="119" opacity=".2"/>
+              <circle cx="120" cy="120" r="84" opacity=".2"/>
+              <circle cx="120" cy="120" r="50" opacity=".2"/>
+              <path d="M120 0v240M0 120h240" opacity=".12"/>
+            </g>
+            <circle class="sonar__ping" cx="120" cy="120" r="16" fill="none" stroke="#ff5a1f" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="4" fill="#ff5a1f"/>
+          </svg>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>
-      © 2026 OceanCity Studio · Hosted on GitHub Pages ·
-      <a href="https://github.com/oceancity-studio" target="_blank" rel="noopener">GitHub</a>
-    </p>
+  <footer class="footer" data-chrome="midnight">
+    <div class="footer__inner">
+      <a class="footer__brand" href="#top">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#f3efe4"/>
+          <circle cx="32" cy="21" r="8" fill="#e8431f"/>
+          <path d="M12 40c6.7-7 13.3 7 20 0s13.3 7 20 0M12 51c6.7-7 13.3 7 20 0s13.3 7 20 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>OceanCity Studio</span>
+      </a>
+      <p class="footer__note">&copy; 2026 OceanCity Studio &middot; Hosted on GitHub Pages &middot; Built with plain HTML, CSS and JavaScript</p>
+      <a class="link" href="https://github.com/oceancity-studio/oceancity-studio.github.io" target="_blank" rel="noopener">View source
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+      </a>
+    </div>
   </footer>
 </body>
 </html>
