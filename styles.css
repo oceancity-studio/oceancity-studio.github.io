@@ -557,38 +557,32 @@ html:not(.js) [data-depth] {
 
 .lede {
   max-width: 44ch;
+  margin-top: clamp(20px, 4vh, 44px);
   color: var(--muted);
   font-size: clamp(1.125rem, 1.6vw, 1.5rem);
   line-height: 1.4;
   text-wrap: pretty;
 }
 
-.cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 28px var(--gutter);
-  margin-top: clamp(32px, 6vh, 80px);
+.more {
+  margin-top: clamp(28px, 5vh, 56px);
 }
 
-.cols__end {
-  justify-self: end;
-}
+/* ---- Rows: People and Projects ------------------------------------------- */
 
-/* ---- People -------------------------------------------------------------- */
-
-.crew {
+/* One pattern, two zones: rows bleed to the viewport edge so the hover
+   inversion reads as a band. Dark rows invert to paper; light rows to ink. */
+.crew,
+.ships {
   margin-top: clamp(28px, 6vh, 72px);
   padding: 0;
   border-top: 1px solid var(--rule);
   list-style: none;
 }
 
-/* Rows bleed to the viewport edge so the hover inversion reads as a band. */
-.crew__row {
+.crew__row,
+.ship__row {
   display: grid;
-  grid-template-columns: 3ch 56px minmax(0, 1fr) auto 20px;
-  grid-template-areas: "index avatar handle role arrow";
   align-items: center;
   gap: 0 clamp(14px, 2.4vw, 40px);
   margin-inline: calc(-1 * var(--gutter)) calc(-1 * (var(--gutter) + var(--rail)));
@@ -599,13 +593,30 @@ html:not(.js) [data-depth] {
   transition: background-color 0.18s linear, color 0.18s linear;
 }
 
+.crew__row {
+  grid-template-columns: 3ch 56px minmax(0, 1fr) auto 20px;
+  grid-template-areas: "index avatar handle role arrow";
+}
+
+.ship__row {
+  grid-template-columns: 3ch minmax(0, 1fr) auto 20px;
+  grid-template-areas: "index main tag arrow";
+}
+
 .crew__row:hover,
 .crew__row:focus-visible {
   background: var(--paper);
   color: var(--ink);
 }
 
-.crew__index {
+.ship__row:hover,
+.ship__row:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.crew__index,
+.ship__index {
   grid-area: index;
   color: var(--muted);
   font-family: var(--mono);
@@ -623,8 +634,8 @@ html:not(.js) [data-depth] {
   transition: filter 0.25s linear;
 }
 
-.crew__handle {
-  grid-area: handle;
+.crew__handle,
+.ship__name {
   font-size: clamp(1.375rem, 3vw, 2.5rem);
   font-weight: 600;
   font-stretch: 108%;
@@ -633,8 +644,12 @@ html:not(.js) [data-depth] {
   overflow-wrap: anywhere;
 }
 
-.crew__role {
-  grid-area: role;
+.crew__handle {
+  grid-area: handle;
+}
+
+.crew__role,
+.ship__tag {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -643,7 +658,30 @@ html:not(.js) [data-depth] {
   text-transform: uppercase;
 }
 
-.crew__arrow {
+.crew__role {
+  grid-area: role;
+}
+
+.ship__tag {
+  grid-area: tag;
+}
+
+.ship__main {
+  grid-area: main;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ship__desc {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.4;
+}
+
+.crew__arrow,
+.ship__arrow {
   grid-area: arrow;
   color: var(--link);
   transition: transform 0.25s var(--ease-out);
@@ -664,6 +702,25 @@ html:not(.js) [data-depth] {
 .crew__row:hover .crew__arrow,
 .crew__row:focus-visible .crew__arrow {
   color: var(--orange-text);
+  transform: translate(3px, -3px);
+}
+
+.ship__row:hover .ship__index,
+.ship__row:hover .ship__desc,
+.ship__row:focus-visible .ship__index,
+.ship__row:focus-visible .ship__desc {
+  color: var(--mist);
+}
+
+.ship__row:hover .ship__tag,
+.ship__row:hover .ship__arrow,
+.ship__row:focus-visible .ship__tag,
+.ship__row:focus-visible .ship__arrow {
+  color: var(--orange-dark);
+}
+
+.ship__row:hover .ship__arrow,
+.ship__row:focus-visible .ship__arrow {
   transform: translate(3px, -3px);
 }
 
@@ -885,6 +942,8 @@ html:not(.js) [data-depth] {
   .crew__row,
   .crew__avatar,
   .crew__arrow,
+  .ship__row,
+  .ship__arrow,
   .contact__mail::after {
     transition: none;
   }
@@ -935,14 +994,6 @@ html:not(.js) [data-depth] {
   .topbar__nav {
     grid-area: nav;
     justify-content: space-between;
-  }
-
-  .cols {
-    grid-template-columns: 1fr;
-  }
-
-  .cols__end {
-    justify-self: start;
   }
 
   .crew__row {

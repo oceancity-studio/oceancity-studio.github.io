@@ -77,7 +77,7 @@ test('the four zones descend in order, each with its own heading', async ({ page
   const headings = await page.locator('h1, h2').allTextContents();
   expect(headings.map((text) => text.replace(/\s+/g, ' ').trim())).toEqual([
     'Open-source tools with depth.',
-    'Nothing has shipped yet.',
+    'First releases.',
     'Three developers.',
     'Say hello.',
   ]);
@@ -132,6 +132,8 @@ test('external links are an explicit allowlist and answer 200', async ({ page, p
     [
       `${ORG}`,
       `${ORG}/oceancity-studio.github.io`,
+      `${ORG}/vulcan-fishtank`,
+      `${ORG}/vulcan-lcd`,
       'https://github.com/David-185',
       'https://github.com/scottypenguin',
       'https://github.com/wushengjie',
@@ -163,6 +165,35 @@ test('avatars are decorative images with intrinsic size', async ({ page }) => {
     expect(await avatar.evaluate((img) => img.complete && img.naturalWidth > 0), 'avatar loaded').toBe(true);
     expect(await avatar.evaluate((img) => img.getAttribute('width') === '56' && img.getAttribute('height') === '56')).toBe(true);
   }
+});
+
+test('the projects zone lists the shipped tools', async ({ page }) => {
+  await open(page);
+  const rows = await page.locator('.ship__row').evaluateAll((els) =>
+    els.map((el) => ({
+      href: el.getAttribute('href'),
+      rel: el.rel.split(/\s+/),
+      name: el.querySelector('.ship__name').textContent.trim(),
+      tag: el.querySelector('.ship__tag').textContent.trim(),
+      desc: el.querySelector('.ship__desc').textContent.replace(/\s+/g, ' ').trim(),
+    })),
+  );
+  expect(rows).toEqual([
+    {
+      href: 'https://github.com/oceancity-studio/vulcan-lcd',
+      rel: expect.arrayContaining(['noopener']),
+      name: 'vulcan-lcd',
+      tag: 'Library',
+      desc: 'Unofficial Python driver for the side LCD of Colorful iGame Vulcan (RTX 50 series) GPUs.',
+    },
+    {
+      href: 'https://github.com/oceancity-studio/vulcan-fishtank',
+      rel: expect.arrayContaining(['noopener']),
+      name: 'vulcan-fishtank',
+      tag: 'Game',
+      desc: 'A desktop aquarium living on the LCD of Colorful iGame Vulcan GPUs.',
+    },
+  ]);
 });
 
 /* --- Type and layout ------------------------------------------------------ */
@@ -304,10 +335,14 @@ test('the readout climbs from 0000 M at the surface to 4000 M on the seabed', as
 
   await expect(readout()).toHaveText('0000 M');
 
-  // The twilight zone entering at the foot of the screen is exactly 200 m deep.
+  // The probe sits exactly on the zone edge here, so sub-pixel scroll
+  // snapping (half a CSS pixel on a 2x screen) can put the reading a metre
+  // either side of 200.
   const peopleTop = await page.evaluate(() => document.querySelector('#people').getBoundingClientRect().top + window.scrollY);
   await scrollTo(page, peopleTop - page.viewportSize().height);
-  await expect(readout()).toHaveText('0200 M');
+  const atEdge = parseInt((await readout().textContent()).replace(/\D/g, ''), 10);
+  expect(atEdge, 'the twilight boundary reads 200 m (±1 for pixel snapping)').toBeGreaterThanOrEqual(199);
+  expect(atEdge).toBeLessThanOrEqual(201);
 
   await scrollTo(page, 1e6);
   await expect(readout()).toHaveText('4000 M');
