@@ -903,6 +903,11 @@ html:not(.js) [data-depth] {
 
 .js .hero__line {
   overflow: clip;
+  /* CJK ink rides close to the line box edges, and the tight leading leaves
+     no room: pad the clip box so glyph tops are not shaved off, and take the
+     space back with negative margins so the composition does not move. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
 }
 
 .js .hero__line > span {
@@ -931,7 +936,7 @@ html:not(.js) [data-depth] {
 
 @keyframes rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(160%);
   }
   to {
     transform: none;

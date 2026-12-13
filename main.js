@@ -109,9 +109,11 @@ function contourField(canvas) {
   function layout() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const heroBox = hero.getBoundingClientRect();
-    const title = hero.querySelector('.hero__title').getBoundingClientRect();
     const facts = hero.querySelector('.hero__meta').getBoundingClientRect();
-    const line = title.height / hero.querySelectorAll('.hero__line').length;
+    // Measure the real line box from the last headline line's inner span: the
+    // clip padding on .hero__line inflates the title's own box.
+    const lastLine = hero.querySelector('.hero__line:last-of-type > span').getBoundingClientRect();
+    const line = lastLine.height;
 
     width = hero.clientWidth;
     height = hero.clientHeight;
@@ -124,9 +126,9 @@ function contourField(canvas) {
 
     // Fade in a little above the last line's top, so the line above it only
     // catches the very edge of the water.
-    bandTop = title.bottom - heroBox.top - line * 1.15;
+    bandTop = lastLine.bottom - heroBox.top - line * 1.15;
     bandBottom = facts.top - heroBox.top + 4;
-    const full = title.bottom - heroBox.top - line * 0.35;
+    const full = lastLine.bottom - heroBox.top - line * 0.35;
     const till = facts.top - heroBox.top - 28;
     const mask = `linear-gradient(to bottom, #0000 0, #0000 ${bandTop}px, #000 ${full}px, #000 ${till}px, #0000 ${bandBottom}px)`;
     canvas.style.webkitMaskImage = mask;
