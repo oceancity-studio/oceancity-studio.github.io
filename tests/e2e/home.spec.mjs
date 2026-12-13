@@ -25,6 +25,9 @@ const LOCALES = [
     icon: 'favicon.svg',
     touchIcon: 'apple-touch-icon.png',
     stretch: '125%',
+    // The English headline is edge-to-edge; the Chinese one sits at ~80% so
+    // its glyphs do not overwhelm the page.
+    heroFill: { min: 0.97, max: 1 },
     fontChecks: ['800 16px Archivo', '500 16px "JetBrains Mono"'],
     displayFamilies: ['Archivo', 'JetBrains Mono'],
     ships: [
@@ -58,6 +61,7 @@ const LOCALES = [
     icon: '../favicon.svg',
     touchIcon: '../apple-touch-icon.png',
     stretch: '100%',
+    heroFill: { min: 0.77, max: 0.83 },
     fontChecks: ['800 16px Archivo', '500 16px "JetBrains Mono"', '800 16px "OC Display SC"'],
     displayFamilies: ['Archivo', 'JetBrains Mono', 'OC Display SC'],
     ships: [
@@ -304,7 +308,8 @@ for (const locale of LOCALES) {
         return { box, widest: Math.max(...lines.map(text)), singleLine: heights.every((h) => h === heights[0]) };
       });
       expect(fit.singleLine, `each headline line stays on one line at ${width}px`).toBe(true);
-      expect(fit.widest / fit.box, `headline fills the box at ${width}px`).toBeGreaterThan(0.97);
+      expect(fit.widest / fit.box, `headline fills its band at ${width}px`).toBeGreaterThanOrEqual(locale.heroFill.min);
+      expect(fit.widest / fit.box, `headline stays inside its band at ${width}px`).toBeLessThanOrEqual(locale.heroFill.max);
       expect(fit.widest / fit.box, `headline does not overflow at ${width}px`).toBeLessThanOrEqual(1);
     }
   });
