@@ -53,6 +53,7 @@ const CARD = `<!doctype html><html><head><meta charset="utf-8"><base href="{base
 <style>
   @font-face { font-family: Archivo; src: url(fonts/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
   @font-face { font-family: Mono; src: url(fonts/jetbrains-mono-latin.woff2) format("woff2"); font-weight: 100 800; }
+  @font-face { font-family: SCDisplay; src: url(fonts/noto-sans-sc-display.woff2) format("woff2"); font-weight: 100 900; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body { position: relative; background: #f3efe4; color: #111; font-family: Archivo, Arial, sans-serif; }
   .bar { position: absolute; inset: 44px 56px auto; display: flex; justify-content: space-between; align-items: center;
@@ -68,10 +69,23 @@ const CARD = `<!doctype html><html><head><meta charset="utf-8"><base href="{base
            font: 500 13px Mono, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #5c5850; }
 </style></head><body>
   <div class="bar"><div><svg viewBox="0 0 64 64">${MARK}</svg>OceanCity Studio</div><span>github.com/oceancity-studio</span></div>
-  <h1>Open-source<br>tools with<br><b>depth.</b></h1>
+  {headline}
   <svg class="sea" viewBox="0 0 1200 630" width="1200" height="630">${contours(1200, 300, 600, 22, 6, 13)}</svg>
-  <div class="facts">Est. 2026 &middot; Three people &middot; Free &amp; open-source</div>
+  <div class="facts">{facts}</div>
 </body></html>`;
+
+const EN_CARD = CARD.replace('{headline}', '<h1>Open-source<br>tools with<br><b>depth.</b></h1>').replace(
+  '{facts}',
+  'Est. 2026 &middot; Three people &middot; Free &amp; open-source',
+);
+
+// The Chinese card sets its headline in the subset black weight, sized from
+// its measured width: "自有深度。" is five glyphs wide.
+const ZH_CARD = CARD
+  .replace('{headline}', `<h1 style="font-family: SCDisplay, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+       font-size: 170px; font-weight: 800; font-stretch: normal; letter-spacing: .01em; line-height: 1.04; top: 130px;
+       text-transform: none; white-space: nowrap;">开源工具<br><b>自有深度。</b></h1>`)
+  .replace('{facts}', '2026 年成立 &middot; 三个成员 &middot; 免费开源');
 
 // Full-bleed square: iOS applies its own corner mask, so none is baked in.
 const ICON = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -84,9 +98,13 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 
-await page.setContent(CARD.replace('{base}', base));
+await page.setContent(EN_CARD.replace('{base}', base));
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: `${SITE}/og.png` });
+
+await page.setContent(ZH_CARD.replace('{base}', base));
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: `${SITE}/zh/og.png` });
 
 await page.setViewportSize({ width: 180, height: 180 });
 await page.setContent(ICON);

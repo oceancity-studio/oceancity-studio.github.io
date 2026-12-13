@@ -6,6 +6,7 @@
 
 - 2026-12-12 主页重设计（下潜式海图）已上线，经 PR [#1](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/1) 合并到 `main`。
 - 2026-12-13 `vulcan-lcd` 与 `vulcan-fishtank`（均 v0.1.0、MIT）发布，已作为前两行加入主页 Projects 区，经 PR [#2](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/2) 合并。
+- 2026-12-13 主页双语：`/` 英文（默认）、`/zh/` 中文，顶栏互跳；中文巨字用按用字子集的 Noto Sans SC 黑体（35.9KB）。经 PR [#3](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/3) 合并上线。
 - 成员：@wushengjie、@scottypenguin、@David-185（GitHub 上的规范写法是大写 D）。
 
 ## 约定
@@ -16,6 +17,7 @@
 - 测试配置里的 `workers: 4` 和 `trace: 'on-first-retry'` 是有意的：页面画布持续动画，无头 Chromium 用软件渲染，worker 开满或全程录 trace 会让整轮测试集体超时。
 - 代码注释和 commit message 用英文，遵循 Conventional Commits。
 - 不引入框架、字体 CDN、图标字体、统计脚本；不往页面里放编造的数据。
+- 中文文案改动后必须重跑 `tests/subset-zh.mjs`（子集字体只含页面用字），并跑双语测试。
 
 ## 文档地图（动手前先按此表定位）
 

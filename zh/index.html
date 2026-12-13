@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OceanCity Studio — 开源工具，自有深度</title>
+  <meta name="description" content="OceanCity Studio 是三人小团队，做免费、开源的软件。">
+  <link rel="canonical" href="https://oceancity-studio.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://oceancity-studio.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://oceancity-studio.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://oceancity-studio.github.io/">
+  <meta name="theme-color" content="#f3efe4">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OceanCity Studio">
+  <meta property="og:url" content="https://oceancity-studio.github.io/zh/">
+  <meta property="og:title" content="OceanCity Studio">
+  <meta property="og:description" content="开源工具，自有深度。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://oceancity-studio.github.io/zh/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OceanCity Studio：开源工具，自有深度——纸白海图上的黑体巨字。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OceanCity Studio">
+  <meta name="twitter:description" content="开源工具，自有深度。">
+  <meta name="twitter:image" content="https://oceancity-studio.github.io/zh/og.png">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-sc-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Marks the page as script-enabled so styles only hide what scripts will reveal. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="../main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <a class="topbar__brand" href="#top">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#f3efe4"/>
+        <circle cx="32" cy="21" r="8" fill="#e8431f"/>
+        <path d="M12 40c6.7-7 13.3 7 20 0s13.3 7 20 0M12 51c6.7-7 13.3 7 20 0s13.3 7 20 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>OceanCity Studio</span>
+    </a>
+    <span class="topbar__depth" data-depth data-unit="米" aria-hidden="true">0000 米</span>
+    <nav class="topbar__nav" aria-label="站点">
+      <a href="#projects">项目</a>
+      <a href="#people">成员</a>
+      <a href="#contact">联系</a>
+      <a class="topbar__gh" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">GitHub
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+      </a>
+      <a href="/" hreflang="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <!-- Fixed depth gauge: a miniature of the page read as a descent. Decorative. -->
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge__layer gauge__layer--ink"></div>
+    <div class="gauge__layer gauge__layer--paper"></div>
+    <div class="gauge__cursor"><span class="gauge__readout" data-depth data-unit="米">0000 米</span></div>
+  </div>
+
+  <main id="main">
+    <section class="hero zone zone--surface" id="top" aria-labelledby="hero-title" data-chrome="surface">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <p class="sr-only">我们是三个人的工作室，做的东西全部免费开源。</p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line"><span>开源工具</span></span>
+        <span class="hero__line"><span class="hero__accent">自有深度。</span></span>
+      </h1>
+
+      <div class="hero__meta">
+        <p class="hero__facts"><span>2026 年成立</span><span>三个成员</span></p>
+        <a class="hero__dive" href="#projects">下潜
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true" data-chrome="strip">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+        </div>
+        <div class="ticker__group">
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+          <span>人人免费 — 开源共建 — 开源工具，自有深度 —</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="zone zone--sunlight" id="projects" aria-labelledby="projects-title" data-chrome="sunlight" data-depth-start="0" data-depth-end="200">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>01 — 项目</span><span>0–200 米 &middot; 透光区</span></p>
+        <h2 class="display reveal" id="projects-title">首批发布。</h2>
+        <p class="lede reveal">同一块小屏幕上的两个工具：一个驱动，一个游戏。免费、开源、MIT 许可。后续还会更多。</p>
+        <ul class="ships">
+          <li class="reveal">
+            <a class="ship__row" href="https://github.com/oceancity-studio/vulcan-lcd" target="_blank" rel="noopener">
+              <span class="ship__index">01</span>
+              <span class="ship__main">
+                <span class="ship__name">vulcan-lcd</span>
+                <span class="ship__desc">非官方 Python 驱动，控制七彩虹 iGame 火神显卡（RTX 50 系）侧面的 LCD 智屏。</span>
+              </span>
+              <span class="ship__tag">驱动</span>
+              <svg class="arrow ship__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="ship__row" href="https://github.com/oceancity-studio/vulcan-fishtank" target="_blank" rel="noopener">
+              <span class="ship__index">02</span>
+              <span class="ship__main">
+                <span class="ship__name">vulcan-fishtank</span>
+                <span class="ship__desc">把七彩虹 iGame 火神显卡侧面的 LCD 智屏变成电子鱼缸。</span>
+              </span>
+              <span class="ship__tag">游戏</span>
+              <svg class="arrow ship__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="more reveal">
+          <a class="link" href="https://github.com/oceancity-studio" target="_blank" rel="noopener">更多在 GitHub
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="zone zone--twilight" id="people" aria-labelledby="people-title" data-chrome="twilight" data-depth-start="200" data-depth-end="1000">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>02 — 成员</span><span>200–1,000 米 &middot; 暮光区</span></p>
+        <h2 class="display reveal" id="people-title">三个开发者。</h2>
+        <ul class="crew">
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/wushengjie" target="_blank" rel="noopener">
+              <span class="crew__index">01</span>
+              <img class="crew__avatar" src="https://github.com/wushengjie.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@wushengjie</span>
+              <span class="crew__role">创始成员</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/scottypenguin" target="_blank" rel="noopener">
+              <span class="crew__index">02</span>
+              <img class="crew__avatar" src="https://github.com/scottypenguin.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@scottypenguin</span>
+              <span class="crew__role">创始成员</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="crew__row" href="https://github.com/David-185" target="_blank" rel="noopener">
+              <span class="crew__index">03</span>
+              <img class="crew__avatar" src="https://github.com/David-185.png?size=144" alt="" width="56" height="56" loading="lazy" decoding="async">
+              <span class="crew__handle">@David-185</span>
+              <span class="crew__role">创始成员</span>
+              <svg class="arrow crew__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="zone zone--midnight" id="contact" aria-labelledby="contact-title" data-chrome="midnight" data-depth-start="1000" data-depth-end="4000">
+      <div class="zone__inner">
+        <p class="zone__rule"><span>03 — 联系</span><span>1,000–4,000 米 &middot; 午夜区</span></p>
+        <div class="contact">
+          <div class="contact__main">
+            <h2 class="display reveal" id="contact-title">打个招呼。</h2>
+            <p class="contact__lede reveal">想法、反馈或合作——给我们写邮件。</p>
+            <a class="contact__mail reveal" href="mailto:oceancitystudio.oss@gmail.com">oceancitystudio.oss@gmail.com</a>
+          </div>
+          <svg class="sonar" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="120" cy="120" r="119" opacity=".2"/>
+              <circle cx="120" cy="120" r="84" opacity=".2"/>
+              <circle cx="120" cy="120" r="50" opacity=".2"/>
+              <path d="M120 0v240M0 120h240" opacity=".12"/>
+            </g>
+            <circle class="sonar__ping" cx="120" cy="120" r="16" fill="none" stroke="#ff5a1f" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="4" fill="#ff5a1f"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-chrome="midnight">
+    <div class="footer__inner">
+      <a class="footer__brand" href="#top">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#f3efe4"/>
+          <circle cx="32" cy="21" r="8" fill="#e8431f"/>
+          <path d="M12 40c6.7-7 13.3 7 20 0s13.3 7 20 0M12 51c6.7-7 13.3 7 20 0s13.3 7 20 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span>OceanCity Studio</span>
+      </a>
+      <p class="footer__note">&copy; 2026 OceanCity Studio &middot; 托管于 GitHub Pages &middot; 纯 HTML、CSS 与 JavaScript 构建</p>
+      <a class="link" href="https://github.com/oceancity-studio/oceancity-studio.github.io" target="_blank" rel="noopener">查看源码
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
