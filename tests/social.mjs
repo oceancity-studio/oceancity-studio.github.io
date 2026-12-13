@@ -83,7 +83,7 @@ const EN_CARD = CARD.replace('{headline}', '<h1>Open-source<br>tools with<br><b>
 // its measured width: "自有深度。" is five glyphs wide.
 const ZH_CARD = CARD
   .replace('{headline}', `<h1 style="font-family: SCDisplay, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-       font-size: 214px; font-weight: 800; font-stretch: normal; letter-spacing: .01em; line-height: 1.04; top: 96px;
+       font-size: 170px; font-weight: 800; font-stretch: normal; letter-spacing: .01em; line-height: 1.04; top: 130px;
        text-transform: none; white-space: nowrap;">开源工具<br><b>自有深度。</b></h1>`)
   .replace('{facts}', '2026 年成立 &middot; 三个成员 &middot; 免费开源');
 
