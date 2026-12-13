@@ -68,8 +68,8 @@ Each `cqi` declaration is preceded by a conservative `vw` fallback for browsers 
 - `--gutter: clamp(16px, 4vw, 56px)` on both sides of everything.
 - `--rail` reserves room for the fixed depth gauge on screens 900px and wider: `max(0px, 112px - var(--gutter))`.
 - Content is capped at 1680px. The hero pads to the same cap so its left and right edges line up with the zones below it on very wide screens.
-- Structure comes from hairlines and full-bleed rows, not from boxes. The only "card" on the page is a crew row, and it is a list row that bleeds to the viewport edge.
-- Whitespace is deliberate. The Projects zone is nearly empty because nothing has shipped; do not fill it with placeholder cards.
+- Structure comes from hairlines and full-bleed rows, not from boxes. The row pattern is shared by People (`.crew__row`) and Projects (`.ship__row`): index, large name, small metadata and an arrow, with the row bleeding to the viewport edge. The hover inversion flips direction per zone — rows on dark zones invert to paper, rows on light zones invert to ink — so the band always reads as the strongest available contrast.
+- Whitespace is a decision, not a gap to fill; do not pad quiet zones with placeholder content.
 
 ## The three signature interactions
 
@@ -132,7 +132,7 @@ The brief for this design was "cool, borrowed from the best, and not obviously m
 
 | To do this | Edit | Guarded by |
 |---|---|---|
-| Add a real project | `#projects` in `index.html`; replace the "Nothing has shipped yet." statement with entries that keep the zone structure | `the four zones descend in order` lists the headings and will need updating |
+| Add a project | Copy a `<li>` inside the `.ships` list in `index.html` and fill in index, name, description and tag; the description must come from the project's own README or repository description | `the projects zone lists the shipped tools`, `every link resolves`, `external links are an explicit allowlist and answer 200` |
 | Add or change a member | The `.crew` list in `index.html` | `every link resolves`, `external links are an explicit allowlist and answer 200` |
 | Change a colour token | `:root` in `styles.css`; the placeholder shades in `tests/helpers.mjs` | `every colour pair the design uses meets its WCAG contrast floor` |
 | Change the headline | Re-measure its em width and update the divisor in `.hero__title` | `the headline fills its box with one line each` |
