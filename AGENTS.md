@@ -5,7 +5,7 @@
 ## 当前状态
 
 - 2026-12-12 主页重设计（下潜式海图）已上线，经 PR [#1](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/1) 合并到 `main`。
-- 2026-12-13 `vulcan-lcd` 与 `vulcan-fishtank`（均 v0.1.0、MIT）发布，已作为前两行加入主页 Projects 区。
+- 2026-12-13 `vulcan-lcd` 与 `vulcan-fishtank`（均 v0.1.0、MIT）发布，已作为前两行加入主页 Projects 区，经 PR [#2](https://github.com/oceancity-studio/oceancity-studio.github.io/pull/2) 合并。
 - 成员：@wushengjie、@scottypenguin、@David-185（GitHub 上的规范写法是大写 D）。
 
 ## 约定
