@@ -25,6 +25,16 @@
   font-display: swap;
 }
 
+/* Display weight of Noto Sans SC, subset to the glyphs the Chinese page
+   uses (regenerate with tests/subset-zh.mjs when the copy changes). Body
+   text in Chinese falls back to the system CJK fonts, no download. */
+@font-face {
+  font-family: "OC Display SC";
+  src: url("fonts/noto-sans-sc-display.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* ---- Tokens -------------------------------------------------------------- */
 
 :root {
@@ -40,7 +50,9 @@
   --orange-dark: #ff5a1f;  /* on twilight and midnight */
 
   --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans-sc: "Archivo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --display-sc: "OC Display SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
 
   --gutter: clamp(16px, 4vw, 56px);
   --rail: 0px; /* room reserved for the fixed depth gauge on wide screens */
@@ -235,6 +247,29 @@ a {
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+/* ---- Chinese pages: display type and fallbacks --------------------------- */
+/* The subset only carries the glyphs of the Chinese copy; everything else
+   falls through to the system CJK fonts. Latin text keeps Archivo. */
+
+:lang(zh) body {
+  font-family: var(--sans-sc);
+}
+
+:lang(zh) .hero__title,
+:lang(zh) .display {
+  font-family: var(--display-sc);
+  font-stretch: normal;
+  letter-spacing: 0.01em;
+  line-height: 1.04;
+}
+
+/* "自有深度。" is five glyphs wide (measured 5.05em) and sets the scale;
+   regenerate the constant with the measuring script after changing the
+   headline. */
+:lang(zh) .hero__title {
+  font-size: calc(99.5cqi / 5.05);
 }
 
 /* ---- Top bar ------------------------------------------------------------- */

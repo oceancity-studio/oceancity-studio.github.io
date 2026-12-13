@@ -104,13 +104,14 @@ function contourField(canvas) {
   const sync = () => setRunning(!still && inView && !document.hidden);
 
   // The field is the water between the last headline line and the facts row:
-  // the headline and the facts stay on clean paper, and only "DEPTH." dips in.
+  // the headline and the facts stay on clean paper, and only the last line
+  // dips in. The English headline has three lines, the Chinese one two.
   function layout() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const heroBox = hero.getBoundingClientRect();
     const title = hero.querySelector('.hero__title').getBoundingClientRect();
     const facts = hero.querySelector('.hero__meta').getBoundingClientRect();
-    const line = title.height / 3;
+    const line = title.height / hero.querySelectorAll('.hero__line').length;
 
     width = hero.clientWidth;
     height = hero.clientHeight;
@@ -121,7 +122,9 @@ function contourField(canvas) {
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    bandTop = title.bottom - heroBox.top - line * 1.3;
+    // Fade in a little above the last line's top, so the line above it only
+    // catches the very edge of the water.
+    bandTop = title.bottom - heroBox.top - line * 1.15;
     bandBottom = facts.top - heroBox.top + 4;
     const full = title.bottom - heroBox.top - line * 0.35;
     const till = facts.top - heroBox.top - 28;
@@ -172,6 +175,7 @@ function instruments() {
   const cursor = gauge.querySelector('.gauge__cursor');
   const layers = gauge.querySelectorAll('.gauge__layer');
   const readouts = document.querySelectorAll('[data-depth]');
+  const unit = readouts[0]?.dataset.unit ?? 'M';
   let shown = '';
   let chrome = '';
   let ticksFor = '';
@@ -220,7 +224,7 @@ function instruments() {
       const span = Number(zone.dataset.depthEnd) - start;
       depth = start + span * clamp((probe - from) / (to - from), 0, 1);
     });
-    const text = `${String(Math.round(depth)).padStart(4, '0')} M`;
+    const text = `${String(Math.round(depth)).padStart(4, '0')} ${unit}`;
     if (text !== shown) {
       shown = text;
       for (const readout of readouts) readout.textContent = text;
