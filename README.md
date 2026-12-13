@@ -8,11 +8,12 @@ It is one page written in plain HTML, CSS and JavaScript. There is no framework,
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page. Four zones that descend from the surface to the seabed. |
+| `index.html` | The English page. Four zones that descend from the surface to the seabed. |
+| `zh/index.html`, `zh/og.png` | The Chinese page at `/zh/` and its link-preview card. Both pages share `styles.css`, `main.js` and the fonts; the top bar links between them. |
 | `styles.css` | The whole design system: tokens, zones, layout, motion. |
 | `main.js` | Progressive enhancement: contour field, depth gauge, top-bar theming, scroll reveals. The page is complete without it. |
-| `favicon.svg`, `apple-touch-icon.png`, `og.png` | Icons and the link-preview card. |
-| `fonts/` | Self-hosted Latin subsets of Archivo and JetBrains Mono, with their SIL OFL licence texts. |
+| `favicon.svg`, `apple-touch-icon.png`, `og.png` | Icons and the English link-preview card. |
+| `fonts/` | Self-hosted subsets — Archivo and JetBrains Mono (Latin) plus a display-only subset of Noto Sans SC for the Chinese headline — with their SIL OFL licence texts. |
 | `docs/design.md` | The design system and the rules that keep it from drifting. Read it before changing how the page looks. |
 | `tests/` | Playwright end-to-end suite, screenshot tools and a static file server. |
 
@@ -57,3 +58,11 @@ uvx --from "fonttools[woff]" pyftsubset Archivo.ttf --output-file=fonts/archivo-
 ```
 
 Keep the `name-IDs` list: it preserves the copyright and licence fields inside the font, which the OFL asks for. Archivo has no north-east arrow (↗), which is why every arrow on the page is an inline SVG.
+
+The Chinese display font is built differently: `tests/subset-zh.mjs` reads `zh/index.html`, collects the Han characters and CJK punctuation the page actually uses, and subsets [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) to exactly those glyphs (about 35 KB). Run it again whenever the Chinese copy changes:
+
+```sh
+node subset-zh.mjs <path to NotoSansSC[wght].ttf>
+```
+
+Body text in Chinese needs no font file: it falls back to the system CJK fonts (PingFang, Microsoft YaHei).

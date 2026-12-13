@@ -71,6 +71,16 @@ Each `cqi` declaration is preceded by a conservative `vw` fallback for browsers 
 - Structure comes from hairlines and full-bleed rows, not from boxes. The row pattern is shared by People (`.crew__row`) and Projects (`.ship__row`): index, large name, small metadata and an arrow, with the row bleeding to the viewport edge. The hover inversion flips direction per zone — rows on dark zones invert to paper, rows on light zones invert to ink — so the band always reads as the strongest available contrast.
 - Whitespace is a decision, not a gap to fill; do not pad quiet zones with placeholder content.
 
+## Two languages
+
+The site is two pages sharing one design system: `/` (English, the default) and `/zh/` (Chinese), linked from each top bar and advertised to search engines with `hreflang` links, their own canonical URLs, descriptions and Open Graph cards. There is no language-detection redirect: `/` stays English for everyone, by decision.
+
+Chinese display type comes from `fonts/noto-sans-sc-display.woff2`, a subset of Noto Sans SC containing only the glyphs the Chinese page uses — regenerate it with `tests/subset-zh.mjs` whenever the Chinese copy changes. The `:lang(zh)` rules swap that family into the display sizes, drop `font-stretch` (CJK has no width axis) and relax the leading; the mono instrument labels fall through to the system CJK fonts, which is why `"PingFang SC", "Microsoft YaHei"` sit at the end of `--mono` — without them Windows renders Chinese labels in a serif fallback. Body text in Chinese needs no font file at all.
+
+Each headline carries its own fit constant, measured rather than assumed: "OPEN-SOURCE" is 9.341em, 「自有深度。」 is 5.05em. The tests enforce the same 97–100% fill on both pages.
+
+Two language-independent details worth remembering: the contour field's mask derives the headline's line height from the number of `.hero__line` elements (three in English, two in Chinese — a hardcoded ÷3 submerged the whole Chinese headline), and the depth readout takes its unit from `data-unit` (`M`, `米`).
+
 ## The three signature interactions
 
 ### 1. Contour field
@@ -135,6 +145,7 @@ The brief for this design was "cool, borrowed from the best, and not obviously m
 | Add a project | Copy a `<li>` inside the `.ships` list in `index.html` and fill in index, name, description and tag; the description must come from the project's own README or repository description | `the projects zone lists the shipped tools`, `every link resolves`, `external links are an explicit allowlist and answer 200` |
 | Add or change a member | The `.crew` list in `index.html` | `every link resolves`, `external links are an explicit allowlist and answer 200` |
 | Change a colour token | `:root` in `styles.css`; the placeholder shades in `tests/helpers.mjs` | `every colour pair the design uses meets its WCAG contrast floor` |
-| Change the headline | Re-measure its em width and update the divisor in `.hero__title` | `the headline fills its box with one line each` |
+| Change the headline | Re-measure its em width and update the divisor on `.hero__title` — each language has its own | `the headline fills its box with one line each` |
+| Change the Chinese copy | Edit `zh/index.html`, then run `node subset-zh.mjs <NotoSansSC.ttf>` from `tests/` | the `[zh]` tests |
 | Change the contact layout | `--beside` and the font-size calc on `.contact__mail` | `the email address stays on one line` |
 | Change the mark or the palette | Run `node social.mjs` from `tests/` | — |
